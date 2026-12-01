@@ -445,6 +445,96 @@ const (
 }
 `
 
+	paramsTenantAppsKustomizeWithHelm = `
+{
+  "server": "https://kubernetes.default.svc",
+  "sync": {
+    "phase": "secondary"
+  },
+  "metadata": {
+    "labels": {
+      "cluster_name": "dev",
+      "environment": "release"
+    },
+    "annotations": {
+      "platform_repository": "https://github.com/appvia/kubernetes-platform.git",
+      "platform_revision": "main",
+      "tenant_repository": "https://github.com/appvia/kubernetes-platform.git",
+      "tenant_revision": "main",
+      "tenant_path": "release/standalone",
+      "tenant": "tenant"
+    }
+  },
+  "path": {
+    "basenameNormalized": "dev",
+    "path": "release/standalone/workloads/applications/kustomize-app",
+    "segments": [
+      "release",
+      "standalone",
+      "workloads",
+      "applications",
+      "kustomize-app"
+    ]
+  },
+  "kustomize": {
+    "path": "base"
+  },
+  "helm": {
+    "repository": "https://helm.github.io/examples",
+    "version": "0.1.0",
+    "chart": "hello-world",
+    "path": ""
+  }
+}
+`
+
+	paramsTenantAppsKustomizeWithHelmCreateTrue = `
+{
+  "server": "https://kubernetes.default.svc",
+  "sync": {
+    "phase": "secondary"
+  },
+  "metadata": {
+    "labels": {
+      "cluster_name": "dev",
+      "environment": "release"
+    },
+    "annotations": {
+      "platform_repository": "https://github.com/appvia/kubernetes-platform.git",
+      "platform_revision": "main",
+      "tenant_repository": "https://github.com/appvia/kubernetes-platform.git",
+      "tenant_revision": "main",
+      "tenant_path": "release/standalone",
+      "tenant": "tenant"
+    }
+  },
+  "path": {
+    "basenameNormalized": "dev",
+    "path": "release/standalone/workloads/applications/kustomize-app",
+    "segments": [
+      "release",
+      "standalone",
+      "workloads",
+      "applications",
+      "kustomize-app"
+    ]
+  },
+  "kustomize": {
+    "path": "base"
+  },
+  "namespace": {
+    "name": "kustomize-app",
+    "create": true
+  },
+  "helm": {
+    "repository": "https://helm.github.io/examples",
+    "version": "0.1.0",
+    "chart": "hello-world",
+    "path": ""
+  }
+}
+`
+
 	paramsTenantSystemKustomizeNoCreate = `
 {
   "server": "https://kubernetes.default.svc",
@@ -626,6 +716,18 @@ var _ = Describe("ApplicationSet templatePatch", func() {
 			It("omits the namespace source", func() {
 				Expect(renderedSourcePaths(patchTenantAppsKustomize, paramsTenantAppsKustomizeCreateFalse)).
 					NotTo(ContainElement("apps/tenant/namespace"))
+			})
+		})
+
+		When("apps-kustomize ApplicationSet with a helm chart in the same file", func() {
+			It("omits the namespace source, as the helm Application adds it", func() {
+				Expect(renderedSourcePaths(patchTenantAppsKustomize, paramsTenantAppsKustomizeWithHelm)).
+					NotTo(ContainElement("apps/tenant/namespace"))
+			})
+
+			It("keeps the namespace source when namespace.create=true", func() {
+				Expect(renderedSourcePaths(patchTenantAppsKustomize, paramsTenantAppsKustomizeWithHelmCreateTrue)).
+					To(ContainElement("apps/tenant/namespace"))
 			})
 		})
 
