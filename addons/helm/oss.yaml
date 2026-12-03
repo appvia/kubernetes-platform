@@ -5,7 +5,7 @@
   link: https://argo-cd.readthedocs.io/
   chart: argo-cd
   repository: https://argoproj.github.io/argo-helm
-  version: "10.18.2"
+  version: "10.20.0"
   namespace: argocd
 - feature: argo_events
   category: gitops
@@ -29,7 +29,7 @@
   link: https://argoproj.github.io/argo-workflows/
   chart: argo-workflows
   repository: https://argoproj.github.io/argo-helm
-  version: "2.0.18"
+  version: "2.0.19"
   namespace: argo-workflows
 - feature: argocd_notifications
   category: gitops
@@ -62,7 +62,7 @@
   link: https://github.com/kubernetes/autoscaler
   chart: cluster-autoscaler
   repository: https://kubernetes.github.io/autoscaler
-  version: "9.60.0"
+  version: "9.60.1"
   namespace: kube-system
 - feature: external_dns
   category: networking
@@ -194,7 +194,7 @@
   link: https://www.opencost.io/
   chart: opencost
   repository: https://opencost.github.io/opencost-helm-chart
-  version: "2.5.34"
+  version: "2.5.35"
   namespace: opencost
   parameters:
     - name: opencost.exporter.defaultClusterId
@@ -213,7 +213,7 @@
   link: https://volcano.sh/
   chart: volcano
   repository: https://volcano-sh.github.io/helm-charts
-  version: "1.16.0"
+  version: "1.16.1"
   namespace: volcano-system
 - feature: vpa
   category: compute
