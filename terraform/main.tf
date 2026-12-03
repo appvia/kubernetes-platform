@@ -17,7 +17,7 @@ locals {
 ## Provision a network for the cluster
 module "network" {
   source  = "appvia/network/aws"
-  version = "0.7.0"
+  version = "0.8.0"
 
   availability_zones     = 3
   name                   = local.cluster_name
