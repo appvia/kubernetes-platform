@@ -129,6 +129,13 @@ spec:
     {{- /* Default to creating the namespace unless .namespace.create is explicitly set. Guarded so the
          lookup is safe under missingkey=error when the block or the key is absent. */}}
     {{- $create_namespace := true }}
+    {{- /* A file with helm.version and helm.repository also gets a tenant-apps-helm Application, which
+         adds the same namespace resources; adding them twice leaves one Application OutOfSync. */}}
+    {{- if hasKey . "helm" }}
+    {{- if and (hasKey .helm "version") (hasKey .helm "repository") }}
+    {{- $create_namespace = false }}
+    {{- end }}
+    {{- end }}
     {{- if hasKey . "namespace" }}
     {{- if hasKey .namespace "create" }}
     {{- $create_namespace = .namespace.create }}
