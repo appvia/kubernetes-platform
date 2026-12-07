@@ -5,7 +5,7 @@
   link: https://argo-cd.readthedocs.io/
   chart: argo-cd
   repository: https://argoproj.github.io/argo-helm
-  version: "10.20.0"
+  version: "10.20.4"
   namespace: argocd
 - feature: argo_events
   category: gitops
@@ -29,7 +29,7 @@
   link: https://argoproj.github.io/argo-workflows/
   chart: argo-workflows
   repository: https://argoproj.github.io/argo-helm
-  version: "2.0.19"
+  version: "2.0.20"
   namespace: argo-workflows
 - feature: argocd_notifications
   category: gitops
@@ -62,7 +62,7 @@
   link: https://github.com/kubernetes/autoscaler
   chart: cluster-autoscaler
   repository: https://kubernetes.github.io/autoscaler
-  version: "9.60.1"
+  version: "9.61.0"
   namespace: kube-system
 - feature: external_dns
   category: networking
@@ -221,7 +221,7 @@
   link: https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
   chart: vpa
   repository: https://charts.fairwinds.com/stable
-  version: "5.2.0"
+  version: "5.2.1"
   namespace: kube-system
 - feature: envoy_gateway
   category: networking
@@ -238,4 +238,4 @@
   repository: https://pkgs.tailscale.com/helmcharts
   link: https://tailscale.com/docs/features/kubernetes-operator
   namespace: tailscale
-  version: "1.104.7"
+  version: "1.106.4"
