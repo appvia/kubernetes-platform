@@ -5,7 +5,7 @@
   link: https://argo-cd.readthedocs.io/
   chart: argo-cd
   repository: https://argoproj.github.io/argo-helm
-  version: "10.20.0"
+  version: "10.20.12"
   namespace: argocd
 - feature: argo_events
   category: gitops
@@ -13,7 +13,7 @@
   link: https://argoproj.github.io/argo-events/
   chart: argo-events
   repository: https://argoproj.github.io/argo-helm
-  version: "2.4.28"
+  version: "2.4.30"
   namespace: argocd
 - feature: argo_rollouts
   category: gitops
@@ -21,7 +21,7 @@
   link: https://argoproj.github.io/argo-rollouts/
   chart: argo-rollouts
   repository: https://argoproj.github.io/argo-helm
-  version: "2.43.12"
+  version: "2.44.1"
   namespace: argocd-rollouts
 - feature: argo_workflows
   category: gitops
@@ -29,7 +29,7 @@
   link: https://argoproj.github.io/argo-workflows/
   chart: argo-workflows
   repository: https://argoproj.github.io/argo-helm
-  version: "2.0.19"
+  version: "2.0.22"
   namespace: argo-workflows
 - feature: argocd_notifications
   category: gitops
@@ -46,7 +46,7 @@
   link: https://cert-manager.io/
   chart: cert-manager
   repository: https://charts.jetstack.io
-  version: "v1.21.3"
+  version: "v1.22.0"
   namespace: cert-manager
 - feature: cilium
   category: networking
@@ -54,7 +54,7 @@
   link: https://cilium.io/
   chart: cilium
   repository: https://helm.cilium.io/
-  version: "1.20.5"
+  version: "1.20.6"
   namespace: cilium-system
 - feature: cluster_autoscaler
   category: compute
@@ -62,7 +62,7 @@
   link: https://github.com/kubernetes/autoscaler
   chart: cluster-autoscaler
   repository: https://kubernetes.github.io/autoscaler
-  version: "9.60.1"
+  version: "9.61.0"
   namespace: kube-system
 - feature: external_dns
   category: networking
@@ -86,7 +86,7 @@
   link: https://keda.sh/
   chart: keda
   repository: https://kedacore.github.io/charts
-  version: "2.21.1"
+  version: "2.21.2"
   namespace: keda-system
 - feature: kgateway_crds
   category: networking
@@ -178,7 +178,7 @@
   link: https://github.com/kubernetes-sigs/prometheus-adapter
   chart: prometheus-adapter
   repository: https://prometheus-community.github.io/helm-charts
-  version: "5.4.2"
+  version: "5.5.0"
   namespace: prometheus
 - feature: secrets_store_csi_driver
   category: security
@@ -194,7 +194,7 @@
   link: https://www.opencost.io/
   chart: opencost
   repository: https://opencost.github.io/opencost-helm-chart
-  version: "2.5.35"
+  version: "2.5.37"
   namespace: opencost
   parameters:
     - name: opencost.exporter.defaultClusterId
@@ -221,7 +221,7 @@
   link: https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
   chart: vpa
   repository: https://charts.fairwinds.com/stable
-  version: "5.2.0"
+  version: "5.2.2"
   namespace: kube-system
 - feature: envoy_gateway
   category: networking
@@ -238,4 +238,4 @@
   repository: https://pkgs.tailscale.com/helmcharts
   link: https://tailscale.com/docs/features/kubernetes-operator
   namespace: tailscale
-  version: "1.104.7"
+  version: "1.106.6"
